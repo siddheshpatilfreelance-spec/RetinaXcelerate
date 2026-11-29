@@ -247,6 +247,7 @@ def predict_dr(model, _processor, image: Image.Image, _device: str):
         "ranking": r["ranking"],
         "attentions": ("rollout", heat),
         "input_size": hw,
+        "cropped": r["cropped"],
     }
 
 
