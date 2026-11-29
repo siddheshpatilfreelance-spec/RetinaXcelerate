@@ -85,7 +85,7 @@ def _run(image: Image.Image, heatmap: bool, mode: str) -> dict:
            "input_image": _img_to_data_url(image.resize((512, 512)))}
     if heatmap:
         heat = attention_heatmap(result["attentions"], tuple(result["input_size"]))
-        out["heatmap"] = _img_to_data_url(overlay_heatmap(image, heat).resize((512, 512)))
+        out["heatmap"] = _img_to_data_url(overlay_heatmap(result["cropped"], heat).resize((512, 512)))
     return out
 
 
@@ -94,7 +94,8 @@ def index():
     return FileResponse(STATIC / "index.html")
 
 
-# Curated evaluation gallery (paper Table III) — Wikimedia Commons, CC0 / public domain.
+# Curated evaluation gallery (paper Table III) — Wikimedia Commons: five public-domain NEI/NIH images;
+# dr_general is CC BY 4.0 (Hao et al., PLoS One 2022) and cotton_wool is CC BY-SA 4.0 (Besenczi, Tóth, Hajdu).
 SAMPLES = [
     {"id": "normal",       "label": "Normal retina",
      "expected": "No DR",

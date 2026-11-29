@@ -86,7 +86,7 @@
 
       <div class="card">
         <h3>Sample fundus images</h3>
-        <p class="muted">Tap a sample to run it instantly — these ship with the app (Wikimedia Commons, public domain).</p>
+        <p class="muted">Tap a sample to run it instantly — these ship with the app (Wikimedia Commons; public domain, CC BY 4.0, CC BY-SA 4.0).</p>
         <div class="sample-grid" id="sample-grid"></div>
       </div>
 
@@ -235,9 +235,9 @@
           </div>
         </div>
         <p class="muted tiny">
-          Net effect on the curated Wikimedia gallery: <b>baseline 1/4 → ensemble 3/4</b>
-          top-1 correct on the four-image baseline-overlap subset, and the
-          CMV-retinitis image (out-of-distribution) is correctly rejected as non-DR.
+          Net effect on the curated Wikimedia gallery: <b>best baseline 2/4 → ensemble 3/4</b>
+          top-1 correct on the four-image baseline-overlap subset (Kontawat alone 1/4); the
+          CMV-retinitis image (out-of-distribution) is one of the three, returned as No DR.
         </p>
       </div>
 
@@ -352,9 +352,9 @@
         <div class="table-wrap"><table class="data">
           <tr><th>Sample</th><th>Kontawat</th><th>rafalosa</th><th>Ensemble</th></tr>
           <tr><td>normal</td><td>Mild (0.53)</td><td>No DR (0.83)</td><td><b>No DR (0.72)</b></td></tr>
-          <tr><td>dr_general</td><td>—</td><td>—</td><td><b>No DR (0.36)</b></td></tr>
-          <tr><td>dr_eda03</td><td>—</td><td>—</td><td><b>No DR (0.51)</b></td></tr>
-          <tr><td>cotton_wool</td><td>—</td><td>—</td><td><b>No DR (0.27)</b></td></tr>
+          <tr><td>dr_general</td><td>Mild (0.55)</td><td>Mod. (0.52)</td><td><b>No DR (0.36)</b></td></tr>
+          <tr><td>dr_eda03</td><td>Mild (0.49)</td><td>No DR (0.73)</td><td><b>No DR (0.51)</b></td></tr>
+          <tr><td>cotton_wool</td><td>Prolif. (0.63)</td><td>No DR (0.58)</td><td><b>No DR (0.27)</b></td></tr>
           <tr><td>proliferative</td><td>Mild (0.48)</td><td>No DR (0.54)</td><td><b>Mod. (0.37)</b></td></tr>
           <tr><td>laser_dr</td><td>Prolif. (0.82)</td><td>No DR (0.73)</td><td><b>Prolif. (0.39)</b></td></tr>
           <tr><td>cmv</td><td>Mild (0.69)</td><td>No DR (0.71)</td><td><b>No DR (0.40)</b></td></tr>
@@ -477,7 +477,7 @@ python server.py
     <div>
       <b>RetinaXcelerate</b> · Built for M.Tech thesis · ViT-B/16 · FastAPI · PyTorch
     </div>
-    <div class="muted tiny">Sample images: Wikimedia Commons (public domain).</div>
+    <div class="muted tiny">Sample images: Wikimedia Commons — National Eye Institute/NIH (public domain); “Mild DR” © Hao et al. 2022, CC BY 4.0; “Severe DR” © Besenczi, Tóth &amp; Hajdu, CC BY-SA 4.0.</div>
   </footer>
 
   <script src="/static/app.js"></script>
